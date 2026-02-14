@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Un correo para ti by Seba 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #333;
+      transition: background-color 0.5s ease;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .screen {
+      display: none;
+      animation: fadeIn 0.8s ease;
+      width: 90%;
+      max-width: 600px;
+    }
+    .active {
+      display: block;
+    }
+    .main-img {
+      width: 280px;
+      height: auto;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border: none;
+      box-shadow: none;
+    }
+    .main-img:hover {
+      transform: scale(1.05);
+    }
+    .card {
+      background: repeating-linear-gradient(
+        white,
+        white 28px,
+        #e3e3e3 29px
+      );
+      border-radius: 0; /* esquinas en punta */
+      padding: 40px 60px;
+      border: 2px solid #e5e5e5;
+      width: 95%;
+      max-width: 900px;
+      text-align: left;
+      margin: 0 auto;
+      box-sizing: border-box;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+    }
+    .card h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2em;
+      text-align: left;
+      margin-bottom: 20px;
+      margin-left: 10px;
+      color: #444;
+    }
+    .card p {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3em;
+      line-height: 1.6;
+      text-align: justify;
+      color: #444;
+      margin: 10px 0;
+    }
+    .return-btn {
+      margin-top: 25px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      background-color: #ff4f81;
+      color: white;
+    }
+    .return-btn:hover {
+      background-color: #ff2a66;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="screen active" id="screen1">
+    <h2>Hola, te llegó un correo</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM3nOfXZgvMAPgHtkXxQtPqdrQhqhkzISX4g&s" alt="Correo" class="main-img" onclick="nextScreen(2)">
+  </div>
+  <div class="screen" id="screen2">
+    <h2>Una cartita para ti</h2>
+    <img src="data:image/jpeg;base64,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" alt="Carta" class="main-img" onclick="nextScreen(3)">
+  </div>
+  <div class="screen" id="screen3">
+    <h2>¡Ábrelo!</h2>
+    <img src="https://img.freepik.com/vector-premium/esbozo-carta-abierta-corazon-feliz-dia-san-valentin_197511-438.jpg" alt="Sobre" class="main-img" onclick="nextScreen(4)">
+  </div>
+  <div class="screen" id="screen4">
+    <h2>¿Qué dirá?</h2>
+    <img src="https://st4.depositphotos.com/1742172/24851/v/950/depositphotos_248511960-stock-illustration-cute-cartoon-letter-envelope.jpg" alt="Carta lista" class="main-img" onclick="nextScreen(5)">
+  </div>
+  <div class="screen" id="screen5">
+    <div class="card">
+      <h3>Querido mia,</h3>
+      <p>He pasado muchas horas pensando y la verdad se volvio evidente:
+        no estamos bien, amor. Nuestras peleas parecen no tener final; 
+        no nos escuchamos, cada uno intenta ganar en su propio terreno, 
+        y eso solo parece crecer con el tiempo. Podríamos decir que quizá 
+        no fuimos hechos el uno para el otro, verdad? Somos distintos queremos
+        cosas diferentes, esperamos gestos y actitudes distintas... y a veces 
+        parece que ninguno puede dar más... Pero si todo eso fuera lo unico
+        cierto, por qué seguimos juntos? Por qué yo te sigo eligiendo a ti?
+        Por qué tu me eliges todavia? Somos distintos, y aun asi nos escogemos
+        cada dia, no te has puesto a pensar en eso?.</p>
+      <p>Hoy quiero dedicarte esta carta porque eres algo que nunca esperé y
+        que no quiero perder. Las personas sueñan con la pareja ideal, con alguien
+        que cumpla todos sus deseos, pero casi nadie piensa en lo que realmente
+        uno mismo necesita. Yo puedo decir que contigo puedo aprender a ser 
+        lo que nunca fui, que podemos crecer juntos, aprender uno del otro.</p>
+      <p>Por la manera en que tomaste la idea que tenía de todo lo que quería tener,
+        y hacerme ver todo lo que me faltaba, por ser tu mi unica e inesperada 
+        amiga, por ser tu la chica que se robo mi corazón, que vino a cambiar mis 
+        planes, mis esquemas y mi manera de ver la vida, puedo decir con seguridad 
+        que eres lo mejor que jamás imagine que necesitaba...</p>
+      <p>Con mucho amor, besos y abrazos,</p>
+      <p>Tu sebita 💌</p>
+    </div>
+    <div style="text-align: center;">
+      <button class="return-btn" onclick="nextScreen(1)">🔙 Regresar</button>
+    </div>
+  </div>
+  <script>
+    function nextScreen(num) {
+      const current = document.querySelector(".screen.active");
+      if (current) current.classList.remove("active");
+      document.getElementById("screen" + num).classList.add("active");
+    }
+  </script>
+</body>
+</html>
